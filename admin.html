@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — SinergiLand</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #DC2626;
+    }
+    .form-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--gray-700);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+    }
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .property-list {
+      margin-top: 30px;
+    }
+    .property-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      background: var(--white);
+    }
+    .property-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.9rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .back-link:hover {
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-container">
+    <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    
+    <div class="admin-header">
+      <h1>Panel Admin — SinergiLand</h1>
+    </div>
+
+    <!-- Form Tambah/Edit -->
+    <div class="form-card">
+      <h3 id="form-title">Tambah Properti Baru</h3>
+      <form id="property-form">
+        <input type="hidden" id="edit-id" value="">
+        
+        <div class="form-group">
+          <label for="prop-title">Judul Properti *</label>
+          <input type="text" id="prop-title" required placeholder="Contoh: Rumah Modern di Malang">
+        </div>
+
+        <div class="form-group">
+          <label for="prop-location">Lokasi *</label>
+          <input type="text" id="prop-location" required placeholder="Contoh: Araya, Malang">
+        </div>
+
+        <div class="form-group">
+          <label for="prop-price">Harga *</label>
+          <input type="text" id="prop-price" required placeholder="Contoh: Rp 2.500.000.000">
+        </div>
+
+        <div class="form-group">
+          <label for="prop-type">Tipe *</label>
+          <select id="prop-type" required>
+            <option value="Dijual">Dijual</option>
+            <option value="Disewa">Disewa</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="prop-bedrooms">Kamar Tidur</label>
+            <input type="number" id="prop-bedrooms" value="0">
+          </div>
+          <div class="form-group">
+            <label for="prop-bathrooms">Kamar Mandi</label>
+            <input type="number" id="prop-bathrooms" value="0">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="prop-land">Luas Tanah</label>
+            <input type="text" id="prop-land" placeholder="Contoh: 150 m²">
+          </div>
+          <div class="form-group">
+            <label for="prop-building">Luas Bangunan</label>
+            <input type="text" id="prop-building" placeholder="Contoh: 100 m²">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prop-image">URL Gambar</label>
+          <input type="url" id="prop-image" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label for="prop-desc">Deskripsi</label>
+          <textarea id="prop-desc" placeholder="Keterangan properti..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button type="submit" class="btn-primary">Simpan Properti</button>
+          <button type="reset" class="btn-outline" id="btn-cancel" style="display:none;">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Daftar Properti -->
+    <div class="property-list">
+      <h3>Daftar Properti</h3>
+      <div id="property-list-container">
+        <p style="color: var(--gray-500); text-align:center; padding:20px;">Memuat data...</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+// Data disimpan sementara di localStorage
+let localProperties = JSON.parse(localStorage.getItem('sinergiland_properties')) || [];
+let editId = null;
+
+// Ambil data awal dari data.js kalau belum ada di localStorage
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof properties !== 'undefined' && localProperties.length === 0) {
+    localProperties = [...properties];
+    saveData();
+  }
+  renderPropertyList();
+});
+
+function saveData() {
+  localStorage.setItem('sinergiland_properties', JSON.stringify(localProperties));
+}
+
+function renderPropertyList() {
+  const container = document.getElementById('property-list-container');
+  
+  if (localProperties.length === 0) {
+    container.innerHTML = '<p style="color: var(--gray-500); text-align:center; padding:20px;">Belum ada data properti.</p>';
+    return;
+  }
+
+  container.innerHTML = localProperties.map((item, idx) => `
+    <div class="property-item">
+      <div>
+        <strong>${item.title}</strong>
+        <div style="font-size:0.9rem; color:var(--gray-500);">${item.location} — ${item.price}</div>
+      </div>
+      <div class="property-actions">
+        <button class="btn-outline btn-sm" onclick="editProperty(${idx})">Edit</button>
+        <button class="btn-primary btn-sm btn-danger" onclick="deleteProperty(${idx})">Hapus</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Form Submit
+document.getElementById('property-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const newItem = {
+    id: editId !== null ? localProperties[editId].id : Date.now(),
+    title: document.getElementById('prop-title').value,
+    location: document.getElementById('prop-location').value,
+    price: document.getElementById('prop-price').value,
+    type: document.getElementById('prop-type').value,
+    bedrooms: parseInt(document.getElementById('prop-bedrooms').value) || 0,
+    bathrooms: parseInt(document.getElementById('prop-bathrooms').value) || 0,
+    landSize: document.getElementById('prop-land').value || '-',
+    buildingSize: document.getElementById('prop-building').value || '-',
+    image: document.getElementById('prop-image').value || 'https://images.unsplash.com/photo-1560448075-bb485b067938?w=600&h=400&fit=crop',
+    description: document.getElementById('prop-desc').value || ''
+  };
+
+  if (editId !== null) {
+    localProperties[editId] = newItem;
+    editId = null;
+    document.getElementById('form-title').textContent = 'Tambah Properti Baru';
+    document.getElementById('btn-cancel').style.display = 'none';
+  } else {
+    localProperties.unshift(newItem);
+  }
+
+  saveData();
+  renderPropertyList();
+  this.reset();
+  alert('✅ Data berhasil disimpan! Buka halaman utama untuk melihat hasilnya.');
+});
+
+// Edit
+window.editProperty = function(idx) {
+  const item = localProperties[idx];
+  editId = idx;
+  
+  document.getElementById('form-title').textContent = 'Edit Properti';
+  document.getElementById('prop-title').value = item.title;
+  document.getElementById('prop-location').value = item.location;
+  document.getElementById('prop-price').value = item.price;
+  document.getElementById('prop-type').value = item.type;
+  document.getElementById('prop-bedrooms').value = item.bedrooms;
+  document.getElementById('prop-bathrooms').value = item.bathrooms;
+  document.getElementById('prop-land').value = item.landSize;
+  document.getElementById('prop-building').value = item.buildingSize;
+  document.getElementById('prop-image').value = item.image;
+  document.getElementById('prop-desc').value = item.description;
+  document.getElementById('btn-cancel').style.display = 'inline-flex';
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+// Hapus
+window.deleteProperty = function(idx) {
+  if (confirm('Yakin ingin menghapus properti ini?')) {
+    localProperties.splice(idx, 1);
+    saveData();
+    renderPropertyList();
+  }
+};
+
+// Batal Edit
+document.getElementById('btn-cancel').addEventListener('click', function() {
+  editId = null;
+  document.getElementById('form-title').textContent = 'Tambah Properti Baru';
+  this.style.display = 'none';
+});
+</script>
+
+</body>
+        </html>
+              
