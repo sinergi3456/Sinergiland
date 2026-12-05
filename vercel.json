@@ -14,5 +14,3 @@
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }  
-
-gass
