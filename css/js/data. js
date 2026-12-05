@@ -1,338 +1,84 @@
 // ==================================================
-// SinergiLand — Application Script
+// SinergiLand — Data Properti
 // ==================================================
 
-(function () {
-  const API_BASE = '/api/properties';
-  const grid = document.getElementById('listings-grid');
-  const listingsTitle = document.getElementById('listings-title');
-  const listingsCount = document.getElementById('listings-count');
-  const chips = document.querySelectorAll('.chip');
-  const sortSelect = document.getElementById('sort-select');
-  const modal = document.getElementById('detail-modal');
-  const modalClose = document.getElementById('detail-modal-close');
-  const modalBody = document.getElementById('detail-modal-body');
-  const shareMenu = document.getElementById('share-menu');
-  const shareClose = document.getElementById('share-close');
-
-  let shareUrl = '';
-  let map = null;
-  let state = {
-    filter: '',
-    sort: 'terbaru',
-    search: '',
-    view: 'grid'
-  };
-
-  // ==================================================
-  // UTILITY
-  // ==================================================
-  function escapeHtml(text) {
-    if (text == null) return '';
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+const properties = [
+  {
+    id: 1,
+    title: "Rumah Modern Minimalis di Araya",
+    location: "Araya, Malang",
+    price: "Rp 2.500.000.000",
+    type: "Dijual",
+    bedrooms: 4,
+    bathrooms: 3,
+    landSize: "150 m²",
+    buildingSize: "120 m²",
+    image: "https://images.unsplash.com/photo-1560448075-bb485b067938?w=600&h=400&fit=crop",
+    description: "Rumah nyaman, lingkungan asri, dekat akses tol."
+  },
+  {
+    id: 2,
+    title: "Rumah Strategis di Dinoyo",
+    location: "Dinoyo, Malang",
+    price: "Rp 1.800.000.000",
+    type: "Dijual",
+    bedrooms: 3,
+    bathrooms: 2,
+    landSize: "100 m²",
+    buildingSize: "90 m²",
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop",
+    description: "Dekat kampus, pasar, dan fasilitas umum."
+  },
+  {
+    id: 3,
+    title: "Villa Indah di Pujon",
+    location: "Pujon, Malang",
+    price: "Rp 3.200.000.000",
+    type: "Dijual",
+    bedrooms: 5,
+    bathrooms: 3,
+    landSize: "300 m²",
+    buildingSize: "180 m²",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop",
+    description: "Udara sejuk, pemandangan gunung, sangat tenang."
+  },
+  {
+    id: 4,
+    title: "Rumah Siap Huni di Lowokwaru",
+    location: "Lowokwaru, Malang",
+    price: "Rp 9.500.000 / bulan",
+    type: "Disewa",
+    bedrooms: 3,
+    bathrooms: 1,
+    landSize: "80 m²",
+    buildingSize: "70 m²",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop",
+    description: "Lokasi strategis, dekat pusat kota."
+  },
+  {
+    id: 5,
+    title: "Rumah Baru di Sawojajar",
+    location: "Sawojajar, Malang",
+    price: "Rp 2.100.000.000",
+    type: "Dijual",
+    bedrooms: 4,
+    bathrooms: 2,
+    landSize: "110 m²",
+    buildingSize: "100 m²",
+    image: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=600&h=400&fit=crop",
+    description: "Baru selesai dibangun, desain modern."
+  },
+  {
+    id: 6,
+    title: "Kost Eksklusif di Klojen",
+    location: "Klojen, Malang",
+    price: "Rp 2.500.000 / bulan",
+    type: "Disewa",
+    bedrooms: 1,
+    bathrooms: 1,
+    landSize: "20 m²",
+    buildingSize: "18 m²",
+    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop",
+    description: "Fasilitas lengkap, dekat pusat kota."
   }
-
-  async function copyToClipboard(text) {
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    }
-  }
-
-  // ==================================================
-  // MAP — Leaflet
-  // ==================================================
-  function initMap() {
-    if (!document.getElementById('map')) return;
-    map = L.map('map', {
-      center: [-6.2088, 106.8456],
-      zoom: 12,
-      zoomControl: true
-    });
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19
-    }).addTo(map);
-  }
-
-  function buildPopupContent(p) {
-    return `
-      <div style="min-width:200px;">
-        <h3 style="margin:0 0 6px 0; font-size:16px; font-weight:800;">${escapeHtml(p.title)}</h3>
-        <p style="margin:0 0 8px 0; color:#4b5563; font-size:13px;">${escapeHtml(p.location)}</p>
-        <div style="font-size:14px; font-weight:800; color:#10B981; margin-bottom:6px;">${escapeHtml(p.price)}</div>
-        <a href="#" class="popup-btn" style="display:inline-block; background:#10B981; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none;">Lihat Detail</a>
-      </div>
-    `;
-  }
-
-  function showMarker(p) {
-    if (!map) return;
-    const marker = L.marker([p.lat, p.lng], { title: p.title })
-      .bindPopup(buildPopupContent(p))
-      .addTo(map);
-    map.setView([p.lat, p.lng], 15);
-    marker.openPopup();
-  }
-
-  // ==================================================
-  // SHARE MODAL
-  // ==================================================
-  function openShare(url) {
-    shareUrl = url;
-    shareMenu.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeShare() {
-    shareMenu.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  window.openShare = openShare;
-  window.closeShare = closeShare;
-
-  async function shareViaWebAPI(title, text, url) {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title, text, url });
-        closeShare();
-        return;
-      } catch (err) {
-        // User cancelled
-      }
-    }
-    await copyToClipboard(url);
-    closeShare();
-    alert('Tautan telah disalin ke clipboard.');
-  }
-
-  // ==================================================
-  // API — Fetch Data
-  // ==================================================
-  async function fetchProperties() {
-    const params = new URLSearchParams();
-    if (state.filter) params.append('type', state.filter);
-    if (state.sort) params.append('sort', state.sort);
-    if (state.search) params.append('location', state.search);
-
-    try {
-      const res = await fetch(`${API_BASE}?${params.toString()}`);
-      if (!res.ok) throw new Error('Gagal memuat data');
-      return await res.json();
-    } catch (err) {
-      console.error(err);
-      grid.innerHTML = `
-        <div style="grid-column:1/-1; text-align:center; padding:48px; color:#6b7280;">
-          Gagal memuat data dari server. Pastikan backend berjalan.
-        </div>`;
-      return [];
-    }
-  }
-
-  // ==================================================
-  // RENDER — Property Listings
-  // ==================================================
-  async function render() {
-    const data = await fetchProperties();
-
-    listingsTitle.textContent = state.filter
-      ? (state.filter === 'Jual' ? 'Dijual'
-        : state.filter === 'Sewa' ? 'Disewa' : state.filter)
-      : state.search
-        ? `Hasil pencarian: "${state.search}"`
-        : 'Properti Terbaru';
-    listingsCount.textContent = `${data.length} properti ditemukan`;
-
-    grid.innerHTML = '';
-    if (data.length === 0) {
-      grid.innerHTML = `
-        <div style="grid-column:1/-1; text-align:center; padding:48px; color:#6b7280;">
-          Tidak ada properti yang cocok.
-        </div>`;
-      return;
-    }
-
-    data.forEach(p => {
-      const cardUrl = `${window.location.origin}/#properti-${p.id}`;
-      const imgSrc = (p.images && p.images[0])
-        || p.image
-        || 'https://images.unsplash.com/photo-1560185007-cd43b0511e6a?w=800&q=80';
-
-      const card = document.createElement('article');
-      card.className = 'property-card';
-      card.innerHTML = `
-        <div class="card-image">
-          <img src="${imgSrc}" alt="${escapeHtml(p.title)}"
-               onerror="this.src='https://images.unsplash.com/photo-1560185007-cd43b0511e6a?w=800&q=80'">
-          <span class="card-badge ${p.transaction === 'Sewa' ? 'rent' : ''}">
-            ${p.transaction === 'Jual' ? 'Dijual' : 'Disewa'}
-          </span>
-        </div>
-        <div class="card-content">
-          <div class="card-title">${escapeHtml(p.title)}</div>
-          <div class="card-location">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            ${escapeHtml(p.location)}
-          </div>
-          <div class="card-features">
-            <div class="card-feature">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
-              <span>${p.bedrooms || 0} kamar</span>
-            </div>
-            <div class="card-feature">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3 2-3h5a2 2 0 0 1 2 2z"/>
-              </svg>
-              <span>${p.bathrooms || 0} kamar mandi</span>
-            </div>
-            <div class="card-feature">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="1" y="4" width="22" height="16" rx="2"/>
-                <line x1="9" y1="21" x2="9" y2="7"/>
-                <line x1="15" y1="21" x2="15" y2="7"/>
-              </svg>
-              <span>${p.land_size || '-'}</span>
-            </div>
-          </div>
-          <div class="card-price">${escapeHtml(p.price)}</div>
-          <button class="share-btn"
-                  onclick="event.stopPropagation(); openShare('${escapeHtml(cardUrl)}');">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="18" cy="9" r="3"/>
-              <path d="M21 21a-9 9 0 0 0-9-9-9 9 0 0 0-9 9"/>
-            </svg>
-            Bagikan
-          </button>
-        </div>
-      `;
-      card.addEventListener('click', () => {
-        openDetail(p.id);
-        showMarker(p);
-      });
-      grid.appendChild(card);
-    });
-  }
-
-  // ==================================================
-  // DETAIL MODAL — Image Slider
-  // ==================================================
-  window.detailSlide = function (idx) {
-    window.detailIdx = idx;
-    const slides = document.querySelectorAll('.detail-slide');
-    const dots = document.querySelectorAll('.detail-dot');
-    slides.forEach((s, i) => s.style.opacity = i === idx ? 1 : 0);
-    dots.forEach((d, i) => d.style.background = i === idx ? '#10B981' : '#d1d5db');
-  };
-
-  window.detailPrev = function () {
-    const imgs = window.detailImages || [];
-    window.detailIdx = (window.detailIdx - 1 + imgs.length) % imgs.length;
-    window.detailSlide(window.detailIdx);
-  };
-
-  window.detailNext = function () {
-    const imgs = window.detailImages || [];
-    window.detailIdx = (window.detailIdx + 1) % imgs.length;
-    window.detailSlide(window.detailIdx);
-  };
-
-  async function openDetail(id) {
-    try {
-      const res = await fetch(`${API_BASE}/${id}`);
-      if (!res.ok) throw new Error('Properti tidak ditemukan');
-      const p = await res.json();
-      const detailUrl = `${window.location.origin}/#properti-${p.id}`;
-      const images = Array.isArray(p.images) && p.images.length > 0
-        ? p.images
-        : (p.image ? [p.image]
-          : ['https://images.unsplash.com/photo-1560185007-cd43b0511e6a?w=800&q=80']);
-
-      window.detailImages = images;
-      window.detailIdx = 0;
-
-      const slidesHtml = images.map((img, i) => `
-        <div class="detail-slide" style="position:absolute; top:0; left:0; width:100%; height:100%; opacity:${i === 0 ? 1 : 0}; transition:opacity 0.3s ease;">
-          <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)}"
-               style="width:100%; height:100%; object-fit:cover;"
-               onerror="this.src='https://images.unsplash.com/photo-1560185007-cd43b0511e6a?w=800&q=80'">
-        </div>`).join('');
-
-      const dotsHtml = images.map((_, i) => `
-        <button class="detail-dot" data-idx="${i}"
-                style="background:${i === 0 ? '#10B981' : '#d1d5db'}; border:none; width:8px; height:8px; border-radius:50%; cursor:pointer; margin:0 4px;"></button>`).join('');
-
-      modalBody.innerHTML = `
-        <div style="display:flex; flex-direction:column;">
-          <div style="position:relative; height:320px; background:#e5e7eb; overflow:hidden;">
-            ${slidesHtml}
-            ${images.length > 1 ? `
-              <button id="detail-prev" style="position:absolute; top:50%; left:16px; transform:translateY(-50%); background:rgba(0,0,0,0.4); color:#fff; border:none; width:36px; height:36px; border-radius:50%; cursor:pointer; z-index:10; display:flex; align-items:center; justify-content:center; font-size:18px;">&#10094;</button>
-              <button id="detail-next" style="position:absolute; top:50%; right:16px; transform:translateY(-50%); background:rgba(0,0,0,0.4); color:#fff; border:none; width:36px; height:36px; border-radius:50%; cursor:pointer; z-index:10; display:flex; align-items:center; justify-content:center; font-size:18px;">&#10095;</button>
-              <div id="detail-dots" style="position:absolute; bottom:16px; left:50%; transform:translateX(-50%); display:flex; gap:4px; z-index:10;">${dotsHtml}</div>
-            ` : ''}
-            <span class="card-badge ${p.transaction === 'Sewa' ? 'rent' : ''}"
-                  style="position:absolute; top:16px; left:16px; z-index:2;">
-              ${p.transaction === 'Jual' ? 'Dijual' : 'Disewa'}
-            </span>
-            <button class="modal-close" onclick="closeDetail()"
-                    style="position:absolute; top:16px; right:16px; z-index:10; width:40px; height:40px; background:rgba(255,255,255,0.9); border-radius:50%; border:none; font-size:24px; cursor:pointer; display:flex; align-items:center; justify-content:center;">&times;</button>
-          </div>
-          <div style="padding:32px; display:flex; flex-direction:column; gap:24px;">
-            <div>
-              <h2 style="font-size:28px; font-weight:800; margin-bottom:8px;">${escapeHtml(p.title)}</h2>
-              <div style="display:flex; gap:12px; align-items:center; color:#6b7280; font-size:14px;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>${escapeHtml(p.address)}</span>
-              </div>
-            </div>
-            <div style="display:flex; gap:16px; flex-wrap:wrap;">
-              <div style="flex:1; min-width:140px;">
-                <div style="font-size:12px; color:#6b7280; text-transform:uppercase; margin-bottom:4px;">Harga</div>
-                <div style="font-size:22px; font-weight:800; color:#10B981;">${escapeHtml(p.price)}</div>
-              </div>
-              <div style="flex:1; min-width:140px;">
-                <div style="font-size:12px; color:#6b7280; text-transform:uppercase; margin-bottom:4px;">Sertifikat</div>
-                <div style="font-size:16px; font-weight:600;">${escapeHtml(p.certificate || '-')}</div>
-              </div>
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px;">
-              <div style="padding:12px; background:#f3f4f6; border-radius:8px; text-align:center;">
-                <div style="font-size:12px; color:#6b7280;">Kamar Tidur</div>
-                <div style="font-size:18px; font-weight:700;">${p.bedrooms || 0}</div>
-              </div>
-              <div style="padding:12px; background:#f3f4f6; border-radius:8px; text-align:center;">
-                <div style="font-size:12px; color:#6b7280;">Kamar Mandi</div>
-                <div style="font-size:18px; font-weight:700;">${p.bathrooms || 0}</div>
-              </div>
-              <div style="padding:12px; background:#f3f4f6; border-radius:8px; text-align:center;">
-                <div style="font-size:12px; color:#6b7280;">Luas Tanah</div>
-                <div style="font-size:18px; font-weight:700;">${p.land_size || '-'}</div>
-              </div>
-              <div style="padding:12px; background:#f3f4f6; border-radius:8px; text-align:center;">
-                <div style="font-size:12px; color:#6b7280;">Luas Bangunan</div>
-                <div style="font-size:18px; font-weight:700;">${p.building_size || '-'}</div>
-              </div>
-            </div>
-            <div>
-              <div style="font-size:14px; font-weight:700; color:#111827; margin-bottom:8px;">Deskripsi</div>
-              <p
-              
+];
