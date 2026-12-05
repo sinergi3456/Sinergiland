@@ -1,3 +1,8 @@
+/* ==========================================
+   SINERGILAND — Style CSS
+   ========================================== */
+
+/* ---------- Reset & Dasar ---------- */
 * {
   margin: 0;
   padding: 0;
@@ -15,7 +20,17 @@ a {
   color: inherit;
 }
 
-/* Navbar */
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ---------- Navbar ---------- */
 .navbar {
   background: #fff;
   border-bottom: 1px solid #e5e7eb;
@@ -85,6 +100,7 @@ a {
   border: none;
   cursor: pointer;
   font-weight: 600;
+  transition: background 0.2s;
 }
 
 .search-btn:hover {
@@ -96,7 +112,7 @@ a {
   gap: 8px;
 }
 
-.nav-actions .btn-outline {
+.btn-outline {
   border: 1px solid #d1d5db;
   color: #374151;
   background: #fff;
@@ -104,22 +120,26 @@ a {
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.nav-actions .btn-outline:hover {
+.btn-outline:hover {
   background: #f9fafb;
 }
 
-.nav-actions .btn-primary {
+.btn-primary {
   background: #10B981;
   color: #fff;
   padding: 8px 16px;
   border-radius: 8px;
-  font-size: 14px;
   font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.nav-actions .btn-primary:hover {
+.btn-primary:hover {
   background: #059669;
 }
 
@@ -139,7 +159,8 @@ a {
   background: #111827;
 }
 
-/* Contact bar */
+
+/* ---------- Contact Bar ---------- */
 .contact-bar {
   background: #ecfdf5;
   padding: 10px 0;
@@ -168,6 +189,7 @@ a {
   color: #047857;
   font-weight: 700;
   font-size: 14px;
+  transition: color 0.2s;
 }
 
 .contact-wa:hover {
@@ -175,7 +197,8 @@ a {
   text-decoration: underline;
 }
 
-/* Hero */
+
+/* ---------- Hero Section ---------- */
 .hero {
   background: linear-gradient(135deg, #10B981 0%, #059669 100%);
   color: #fff;
@@ -222,7 +245,8 @@ a {
   opacity: 0.9;
 }
 
-/* Quick filters */
+
+/* ---------- Quick Filters ---------- */
 .quick-filters {
   padding: 24px 20px;
   background: #fff;
@@ -257,7 +281,8 @@ a {
   border-color: #10B981;
 }
 
-/* Map */
+
+/* ---------- Map Section ---------- */
 .map-section {
   padding: 40px 20px;
   background: #fff;
@@ -284,7 +309,8 @@ a {
   color: #6b7280;
 }
 
-/* Listings */
+
+/* ---------- Listings Section ---------- */
 .listings-section {
   padding: 40px 20px;
 }
@@ -304,12 +330,13 @@ a {
   gap: 16px;
 }
 
-.listings-header div h2 {
+.listings-header h2 {
   font-size: 20px;
   font-weight: 800;
+  margin-bottom: 4px;
 }
 
-.listings-header div p {
+.listings-header p {
   font-size: 13px;
   color: #6b7280;
 }
@@ -338,6 +365,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.2s;
 }
 
 .btn-icon:hover {
@@ -375,7 +403,6 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .card-badge {
@@ -390,13 +417,8 @@ a {
   z-index: 2;
 }
 
-.card-badge.jual {
-  background: #047857;
-}
-
-.card-badge.rent {
-  background: #1e40af;
-}
+.card-badge.jual { background: #047857; }
+.card-badge.rent { background: #1e40af; }
 
 .card-content {
   padding: 16px;
@@ -448,6 +470,7 @@ a {
   font-size: 13px;
   color: #374151;
   cursor: pointer;
+  transition: all 0.2s;
 }
 
 .share-btn:hover {
@@ -455,7 +478,8 @@ a {
   color: #047857;
 }
 
-/* CTA */
+
+/* ---------- CTA Section ---------- */
 .cta-section {
   background: #f3f4f6;
   padding: 48px 20px;
@@ -485,7 +509,8 @@ a {
   font-weight: 700;
 }
 
-/* Footer */
+
+/* ---------- Footer ---------- */
 .footer {
   background: #111827;
   color: #fff;
@@ -539,6 +564,11 @@ a {
   height: 40px;
   border-radius: 10px;
   background: #1f2937;
+  transition: opacity 0.2s;
+}
+
+.social-icon:hover {
+  opacity: 0.85;
 }
 
 .social-icon svg {
@@ -558,6 +588,7 @@ a {
   font-size: 14px;
   color: #9ca3af;
   margin-bottom: 8px;
+  transition: color 0.2s;
 }
 
 .footer-col a:hover {
@@ -572,7 +603,8 @@ a {
   color: #6b7280;
 }
 
-/* Modals */
+
+/* ---------- Modal ---------- */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -629,7 +661,6 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .detail-body {
@@ -708,37 +739,141 @@ a {
   color: #047857;
 }
 
-/* Responsive */
+
+/* ---------- Floating WhatsApp Button ---------- */
+.floating-wa {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.floating-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.floating-wa-btn:hover {
+  background: #1ea855;
+  transform: scale(1.05);
+}
+
+.floating-wa-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+}
+
+
+/* ---------- Share Menu ---------- */
+.share-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.share-menu.show {
+  display: flex;
+}
+
+.share-panel {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
+}
+
+.share-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.share-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.share-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6b7280;
+  line-height: 1;
+}
+
+.share-body {
+  padding: 20px;
+}
+
+.share-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.share-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f9fafb;
+  transition: background 0.2s;
+}
+
+.share-option:hover {
+  background: #f3f4f6;
+}
+
+.share-option svg {
+  width: 28px;
+  height: 28px;
+}
+
+.share-option span {
+  font-size: 12px;
+  color: #374151;
+}
+
+
+/* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  .nav-search {
-    display: none;
-  }
-
-  .nav-actions {
-    gap: 4px;
-  }
-
-  .nav-actions .btn-primary {
-    padding: 6px 10px;
-    font-size: 13px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero h1 {
-    font-size: 28px;
-  }
+  .nav-search { display: none; }
+  .nav-actions { gap: 4px; }
+  .nav-actions .btn-primary { padding: 6px 10px; font-size: 13px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 28px; }
+  .share-options { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 480px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    font-size: 24px;
-  }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 24px; }
+  .hero-stats { gap: 20px; }
+  .listings-grid { grid-template-columns: 1fr; }
+  .floating-wa-btn { padding: 10px 14px; font-size: 13px; }
   }
   
