@@ -3,180 +3,288 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin — SinergiLand</title>
+  <title>Admin — sinergiland.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style>
-    .admin-container {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-    .btn-danger {
-      background: var(--danger);
-      color: white;
-    }
-    .btn-danger:hover {
-      background: #DC2626;
-    }
-    .form-card {
-      background: white;
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      margin-bottom: 30px;
-    }
-    .form-group {
-      margin-bottom: 16px;
-    }
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--gray-700);
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-sm);
-      background: var(--white);
-    }
-    .form-group textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-    .property-list {
-      margin-top: 30px;
-    }
-    .property-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-sm);
-      margin-bottom: 10px;
-      background: var(--white);
-    }
-    .property-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.9rem;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--primary);
-      font-weight: 500;
-      margin-bottom: 20px;
-    }
-    .back-link:hover {
-      color: var(--primary-dark);
+    /* Admin-specific overrides */
+    .sidebar { width: 260px; background: #111827; color: #fff; height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; padding: 24px 0; display: flex; flex-direction: column; }
+    .sidebar-brand { padding: 0 20px 28px; font-size: 18px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1f2937; }
+    .sidebar-brand img { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(16,185,129,0.25); background: #fff; }
+    .sidebar-menu { list-style: none; flex: 1; }
+    .sidebar-menu li { margin: 0; }
+    .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #9ca3af; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; border-left: 3px solid transparent; }
+    .sidebar-menu a:hover, .sidebar-menu a.active { background: #1f2937; color: #fff; border-left-color: #10B981; }
+    .sidebar-logout { padding: 0 20px; margin-top: auto; }
+    .sidebar-logout a { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #ef4444; text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid #ef4444; border-radius: 8px; margin: 0 12px; }
+    .sidebar-logout a:hover { background: #ef4444; color: #fff; }
+
+    .main-content { margin-left: 260px; padding: 24px; background: #f3f4f6; min-height: 100vh; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .topbar h1 { font-size: 20px; font-weight: 800; color: #111827; }
+    .topbar-user { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #6b7280; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .stat-card .label { font-size: 13px; color: #6b7280; margin-bottom: 6px; }
+    .stat-card .value { font-size: 26px; font-weight: 800; color: #111827; }
+
+    .table-wrap { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-weight: 700; color: #374151; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; }
+    tr:hover { background: #f9fafb; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge-jual { background: #047857; color: #fff; }
+    .badge-sewa { background: #1e40af; color: #fff; }
+    .btn-action { padding: 6px 10px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; margin-right: 6px; }
+    .btn-edit { background: #dbeafe; color: #1e40af; }
+    .btn-edit:hover { background: #bfdbfe; }
+    .btn-delete { background: #fee2e2; color: #dc2626; }
+    .btn-delete:hover { background: #fecaca; }
+
+    .modal { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; }
+    .modal.show { display: flex; }
+    .modal-panel { background: #fff; border-radius: 12px; width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h2 { font-size: 17px; font-weight: 800; color: #111827; }
+    .modal-close { background: transparent; border: none; font-size: 24px; cursor: pointer; color: #6b7280; line-height: 1; }
+    .modal-body { padding: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; font-family: inherit; background: #fff; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #10B981; ring: 0 0 0 3px rgba(16,185,129,0.1); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .file-box { border: 2px dashed #d1d5db; border-radius: 8px; padding: 14px; text-align: center; background: #f9fafb; margin-top: 8px; }
+    .file-box input[type="file"] { display: none; }
+    .file-box .browse-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #fff; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; cursor: pointer; color: #374151; }
+    .file-box .browse-btn:hover { border-color: #10B981; color: #10B981; }
+    .file-box .file-list { margin-top: 10px; text-align: left; font-size: 12px; color: #6b7280; }
+    .file-box .file-item { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #e5e7eb; }
+    .img-preview { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .img-preview-item { position: relative; width: 70px; height: 70px; border-radius: 6px; overflow: hidden; border: 1px solid #e5e7eb; }
+    .img-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .img-preview-item .remove { position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 4px; width: 18px; height: 18px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .btn-save { background: #10B981; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px; }
+    .btn-save:hover { background: #059669; }
+    .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+    .text-muted { color: #6b7280; font-size: 12px; margin-top: 4px; }
+    .image-limit { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+    .agent-photo-wrap { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .agent-photo-preview { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); object-fit: cover; background: #f3f4f6; }
+    .empty-state { text-align: center; padding: 48px 20px; color: #6b7280; }
+    .empty-state svg { width: 48px; height: 48px; opacity: 0.4; margin-bottom: 12px; }
+    .nav-link-public { margin-left: auto; }
+    .nav-link-public a { color: #10B981; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .nav-link-public a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 200px; }
+      .main-content { margin-left: 200px; padding: 16px; }
+      .modal-panel { margin: 12px; width: auto; }
+      table { font-size: 11px; }
+      th, td { padding: 8px 10px; }
     }
   </style>
 </head>
 <body>
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <img src="image/gen_ai_image_4740f119-3d15-499e-bcfc-e325cfc2bb01.jpeg" alt="SinergiLand">
+      <span>sinergiland.com</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#" class="active" id="menu-properti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5l-7-7h7l7 7h-7z"></path><path d="M20 10h.01M14 4v10M14 4h.01"></path></svg>Daftar Properti</a></li>
+      <li><a href="#" id="menu-tambah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>Tambah Properti</a></li>
+      <li><a href="index.html" target="_blank" class="nav-link-public"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg>Beranda (Publik)</a></li>
+      <li><a href="#" id="menu-logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>Keluar</a></li>
+    </ul>
+  </div>
 
-  <div class="admin-container">
-    <a href="index.html" class="back-link">← Kembali ke Beranda</a>
-    
-    <div class="admin-header">
-      <h1>Panel Admin — SinergiLand</h1>
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Manajemen Properti</h1>
+      <div class="topbar-user" id="topbar-user">Memuat...</div>
     </div>
 
-    <!-- Form Tambah/Edit -->
-    <div class="form-card">
-      <h3 id="form-title">Tambah Properti Baru</h3>
-      <form id="property-form">
-        <input type="hidden" id="edit-id" value="">
-        
-        <div class="form-group">
-          <label for="prop-title">Judul Properti *</label>
-          <input type="text" id="prop-title" required placeholder="Contoh: Rumah Modern di Malang">
-        </div>
-
-        <div class="form-group">
-          <label for="prop-location">Lokasi *</label>
-          <input type="text" id="prop-location" required placeholder="Contoh: Araya, Malang">
-        </div>
-
-        <div class="form-group">
-          <label for="prop-price">Harga *</label>
-          <input type="text" id="prop-price" required placeholder="Contoh: Rp 2.500.000.000">
-        </div>
-
-        <div class="form-group">
-          <label for="prop-type">Tipe *</label>
-          <select id="prop-type" required>
-            <option value="Dijual">Dijual</option>
-            <option value="Disewa">Disewa</option>
-          </select>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-          <div class="form-group">
-            <label for="prop-bedrooms">Kamar Tidur</label>
-            <input type="number" id="prop-bedrooms" value="0">
-          </div>
-          <div class="form-group">
-            <label for="prop-bathrooms">Kamar Mandi</label>
-            <input type="number" id="prop-bathrooms" value="0">
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-          <div class="form-group">
-            <label for="prop-land">Luas Tanah</label>
-            <input type="text" id="prop-land" placeholder="Contoh: 150 m²">
-          </div>
-          <div class="form-group">
-            <label for="prop-building">Luas Bangunan</label>
-            <input type="text" id="prop-building" placeholder="Contoh: 100 m²">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="prop-image">URL Gambar</label>
-          <input type="url" id="prop-image" placeholder="https://...">
-        </div>
-
-        <div class="form-group">
-          <label for="prop-desc">Deskripsi</label>
-          <textarea id="prop-desc" placeholder="Keterangan properti..."></textarea>
-        </div>
-
-        <div style="display: flex; gap: 10px;">
-          <button type="submit" class="btn-primary">Simpan Properti</button>
-          <button type="reset" class="btn-outline" id="btn-cancel" style="display:none;">Batal</button>
-        </div>
-      </form>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Total Properti</div>
+        <div class="value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Dijual</div>
+        <div class="value" id="stat-jual">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Disewa</div>
+        <div class="value" id="stat-sewa">0</div>
+      </div>
     </div>
 
-    <!-- Daftar Properti -->
-    <div class="property-list">
-      <h3>Daftar Properti</h3>
-      <div id="property-list-container">
-        <p style="color: var(--gray-500); text-align:center; padding:20px;">Memuat data...</p>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="font-size:16px;font-weight:800;color:#111827;">Daftar Properti</h2>
+      <button class="btn-action btn-edit" onclick="openAddModal()">+ Tambah Properti</button>
+    </div>
+
+    <div class="table-wrap" id="table-wrap">
+      <table id="properties-table">
+        <thead>
+          <tr>
+            <th style="width:40px;">#</th>
+            <th>Judul</th>
+            <th>Lokasi</th>
+            <th style="width:100px;">Tipe</th>
+            <th style="width:100px;">Transaksi</th>
+            <th style="width:110px;">Harga</th>
+            <th style="width:120px;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+      <p>Belum ada properti. Klik "Tambah Properti" untuk memulai.</p>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal" id="property-modal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title">Tambah Properti</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="property-form">
+          <input type="hidden" id="prop-id">
+          <input type="hidden" id="prop-action" value="add">
+
+          <div class="form-group">
+            <label>Judul Properti</label>
+            <input type="text" id="prop-title" placeholder="Contoh: Rumah di Jakarta Selatan" required>
+          </div>
+
+          <div class="form-group">
+            <label>Alamat Lengkap</label>
+            <input type="text" id="prop-address" placeholder="Contoh: Jalan Sudirman No. 123, Jakarta Selatan" required>
+          </div>
+
+          <div class="form-group">
+            <label>Tipe Properti</label>
+            <select id="prop-type" required>
+              <option value="">Pilih tipe</option>
+              <option value="Rumah">Rumah</option>
+              <option value="Apartemen">Apartemen</option>
+              <option value="Kos">Kos / Kost</option>
+              <option value="Komersial">Komersial</option>
+              <option value="Tanah">Tanah</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Transaksi</label>
+            <select id="prop-transaction" required>
+              <option value="jual">Dijual</option>
+              <option value="sewa">Disewa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Harga</label>
+            <input type="text" id="prop-price" placeholder="Contoh: Rp 1.200.000.000" required>
+          </div>
+
+          <div class="form-group">
+            <label>Kamar Tidur</label>
+            <input type="number" id="prop-bedrooms" placeholder="0" min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Kamar Mandi</label>
+            <input type="number" id="prop-bathrooms" placeholder="0" min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Luas Tanah (m2)</label>
+            <input type="text" id="prop-land-size" placeholder="Contoh: 72">
+          </div>
+
+          <div class="form-group">
+            <label>Luas Bangunan (m2)</label>
+            <input type="text" id="prop-building-size" placeholder="Contoh: 60">
+          </div>
+
+          <div class="form-group">
+            <label>Sertifikat</label>
+            <input type="text" id="prop-certificate" placeholder="Contoh: SHM / SHGB">
+          </div>
+
+          <div class="form-group">
+            <label>Deskripsi</label>
+            <textarea id="prop-description" placeholder="Ceritakan kelebihan properti ini..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Gambar Properti (maksimal 9 file JPEG)</label>
+            <div class="file-box" onclick="document.getElementById('prop-images').click()">
+              <span class="browse-btn">Pilih file gambar</span>
+              <input type="file" id="prop-images" accept="image/jpeg,image/jpg" multiple>
+              <div class="file-list" id="images-list"></div>
+            </div>
+            <div class="img-preview" id="images-preview"></div>
+            <div class="image-limit">Format: JPG/JPEG. Maksimal 9 gambar.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Foto Agen (JPEG)</label>
+            <div class="file-box" onclick="document.getElementById('prop-agent-image').click()">
+              <span class="browse-btn">Pilih foto agen</span>
+              <input type="file" id="prop-agent-image" accept="image/jpeg,image/jpg">
+            </div>
+            <div class="agent-photo-wrap">
+              <img id="agent-preview" class="agent-photo-preview" src="" alt="Agen" style="display:none;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nama Agen</label>
+            <input type="text" id="prop-agent-name" placeholder="Contoh: Rustam Sinergi">
+          </div>
+
+          <div class="form-group">
+            <label>Nama Perusahaan Agen</label>
+            <input type="text" id="prop-agent-agency" placeholder="Contoh: Sinergi Real Estate">
+          </div>
+
+          <div class="form-group">
+            <label>Telepon Agen</label>
+            <input type="text" id="prop-agent-phone" placeholder="Contoh: 085210345689">
+          </div>
+
+          <div class="form-group">
+            <label>Latitude</label>
+            <input type="text" id="prop-lat" placeholder="Contoh: -6.2088">
+          </div>
+
+          <div class="form-group">
+            <label>Longitude</label>
+            <input type="text" id="prop-lng" placeholder="Contoh: 106.8456">
+          </div>
+
+          <button type="submit" class="btn-save" id="btn-save">Simpan Properti</button>
+        </form>
       </div>
     </div>
   </div>
 
-
-<script src="js/admin.js"></script>
-
-
+  <script src="js/admin.js"></script>
 </body>
-        </html>
-              
+</html>
+```
+
+---
