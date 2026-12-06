@@ -1,3 +1,6 @@
+### 1. `index.html`
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,7 +14,6 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/data.js" defer></script>
   <script src="js/app.js" defer></script>
   <style>
     .logo-img {
@@ -33,80 +35,74 @@
         <img src="image/gen_ai_image_4740f119-3d15-499e-bcfc-e325cfc2bb01.jpeg" alt="SinergiLand" class="logo-img">
         <span>sinergiland.com</span>
       </a>
+
+      <!-- Desktop Search -->
       <div class="nav-search" id="nav-search">
-        <form id="hero-search" class="search-bar">
+        <form id="hero-search-desktop" class="search-bar">
           <div class="search-input-group">
-            <input type="text" id="search-location" placeholder="Cari lokasi...">
-            <select id="search-type">
-              <option value="">Semua Tipe</option>
+            <input type="text" id="search-location-desktop" placeholder="Cari lokasi, nama properti, atau kode pos" value="">
+            <select id="search-type-desktop">
+              <option value="">Semua tipe properti</option>
               <option value="Rumah">Rumah</option>
               <option value="Apartemen">Apartemen</option>
               <option value="Kos">Kos / Kost</option>
               <option value="Komersial">Komersial</option>
               <option value="Tanah">Tanah</option>
             </select>
-            <select id="search-transaction">
-              <option value="jual">Jual</option>
-              <option value="sewa">Sewa</option>
+            <select id="search-transaction-desktop">
+              <option value="">Jual & Sewa</option>
+              <option value="jual">Dijual</option>
+              <option value="sewa">Disewa</option>
             </select>
             <button type="submit" class="search-btn">Cari</button>
           </div>
         </form>
       </div>
+
       <div class="nav-actions">
-        <a href="admin.html" class="btn-outline">Admin</a>
-        <a href="#" class="btn-primary">Daftar</a>
+        <a href="admin.html" class="btn-outline">Masuk Admin</a>
+        <a href="#" class="btn-primary">Daftarkan Properti</a>
       </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- Mobile Menu Overlay -->
+  <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobile-menu">
-    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Tutup">&times;</button>
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Tutup menu">&times;</button>
     <div class="mobile-menu-content">
       <a href="#" class="mobile-menu-item">Beranda</a>
-      <a href="#" class="mobile-menu-item">Cari Properti</a>
       <a href="#" class="mobile-menu-item">Dijual</a>
       <a href="#" class="mobile-menu-item">Disewa</a>
       <a href="#" class="mobile-menu-item">Kos / Kost</a>
+      <a href="#" class="mobile-menu-item">Apartemen</a>
       <a href="#" class="mobile-menu-item">Tanah</a>
+      <a href="#" class="mobile-menu-item">Komersial</a>
       <a href="admin.html" class="mobile-menu-item">Masuk Admin</a>
       <a href="https://wa.me/6285210345689" target="_blank" class="mobile-menu-item wa-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20.055 3.606C16.57 3.606 12.88 7.164 12.88 7.164l-7.27 7.27c-2.69 2.69-2.69 7.05 0 9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27-7.27c2.69-2.69 2.69-7.05 0-9.74l-4.72-4.72c-2.68-2.68-7.06-2.68-9.74 0z"/>
-        </svg>
-        Hubungi WhatsApp
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg"><path d="M20.055 3.606C16.57 3.606 12.88 7.164 12.88 7.164l-7.27 7.27c-2.69 2.69-2.69 7.05 0 9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27-7.27c2.69-2.69 2.69-7.05 0-9.74l-4.72-4.72c-2.68-2.68-7.06-2.68-9.74 0zM22.57 19.59l-7.27-7.27c-2.69-2.69-2.69-7.05 0-9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27 7.27c2.69-2.69 2.69-7.05 0 9.74l-4.72-4.72c-2.68-2.68-7.05 2.68-9.74 0z"/></svg>
+        Hubungi WA
       </a>
     </div>
   </div>
 
-  <!-- Contact Bar -->
-  <div class="contact-bar">
-    <div class="container contact-bar-inner">
-      <span class="contact-label">Kontak:</span>
-      <a href="https://wa.me/6285210345689" target="_blank" class="contact-wa">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20.055 3.606C16.57 3.606 12.88 7.164 12.88 7.164l-7.27 7.27c-2.69 2.69-2.69 7.05 0 9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27-7.27c2.69-2.69 2.69-7.05 0-9.74l-4.72-4.72c-2.68-2.68-7.06-2.68-9.74 0z"/>
-        </svg>
-        085210345689
-      </a>
-    </div>
-  </div>
-
-  <!-- Hero -->
+  <!-- Hero Search -->
   <section class="hero">
-    <div class="hero-content">
-      <span class="hero-badge">✓ Terpercaya di Seluruh Indonesia</span>
-      <h1>Temukan Properti Impianmu<br>di sinergiland.com</h1>
-      <p>Jutaan properti dijual & disewa. Rumah, apartemen, kos, tanah, dan komersial dengan harga terjangkau.</p>
-      <form id="hero-search-mobile" class="search-bar">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="nav-logo-mobile" style="display:flex;align-items:center;gap:10px;margin-bottom:24px;">
+        <img src="image/gen_ai_image_4740f119-3d15-499e-bcfc-e325cfc2bb01.jpeg" alt="SinergiLand" class="logo-img">
+        <span style="font-size:20px;font-weight:800;color:#fff;">sinergiland.com</span>
+      </div>
+      <h1>Temukan Properti Impianmu di Indonesia</h1>
+      <p>Rumah, apartemen, kos, tanah, dan komersial dijual & disewa dengan harga terjangkau di seluruh Indonesia.</p>
+      <form id="hero-search-mobile" class="search-bar hero-search">
         <div class="search-input-group">
-          <input type="text" id="search-location-mobile" placeholder="Cari lokasi...">
+          <input type="text" id="search-location-mobile" placeholder="Contoh: Jakarta Selatan, BSD, Bali...">
           <select id="search-type-mobile">
-            <option value="">Semua Tipe</option>
+            <option value="">Semua tipe properti</option>
             <option value="Rumah">Rumah</option>
             <option value="Apartemen">Apartemen</option>
             <option value="Kos">Kos / Kost</option>
@@ -114,33 +110,63 @@
             <option value="Tanah">Tanah</option>
           </select>
           <select id="search-transaction-mobile">
-            <option value="jual">Jual</option>
-            <option value="sewa">Sewa</option>
+            <option value="">Jual & Sewa</option>
+            <option value="jual">Dijual</option>
+            <option value="sewa">Disewa</option>
           </select>
           <button type="submit" class="search-btn">Cari</button>
         </div>
       </form>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-number">50.000+</span><span class="stat-label">Properti</span></div>
-      <div class="stat"><span class="stat-number">200+</span><span class="stat-label">Kota</span></div>
-      <div class="stat"><span class="stat-number">10.000+</span><span class="stat-label">Agen</span></div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-number">50.000+</span><span class="stat-label">Properti aktif</span></div>
+        <div class="stat"><span class="stat-number">200+</span><span class="stat-label">Kota</span></div>
+        <div class="stat"><span class="stat-number">10.000+</span><span class="stat-label">Agen terpercaya</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- Quick Filters -->
-  <section class="quick-filters">
+  <!-- Contact Bar -->
+  <div class="contact-bar">
+    <div class="container contact-bar-inner">
+      <span class="contact-label">Kontak Utama:</span>
+      <a href="https://wa.me/6285210345689" target="_blank" class="contact-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg"><path d="M20.055 3.606C16.57 3.606 12.88 7.164 12.88 7.164l-7.27 7.27c-2.69 2.69-2.69 7.05 0 9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27-7.27c2.69-2.69 2.69-7.05 0-9.74l-4.72-4.72c-2.68-2.68-7.06-2.68-9.74 0zM22.57 19.59l-7.27-7.27c-2.69-2.69-2.69-7.05 0-9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27 7.27c2.69-2.69 2.69-7.05 0 9.74l-4.72-4.72c-2.68-2.68-7.05 2.68-9.74 0z"/></svg>
+        085210345689
+      </a>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <section class="tabs-section">
     <div class="container">
-      <div class="filter-chips">
+      <div class="tab-chips">
         <button class="chip active" data-filter="">Semua</button>
         <button class="chip" data-filter="Jual">Dijual</button>
         <button class="chip" data-filter="Sewa">Disewa</button>
         <button class="chip" data-filter="Rumah">Rumah</button>
         <button class="chip" data-filter="Apartemen">Apartemen</button>
-        <button class="chip" data-filter="Kos">Kos</button>
+        <button class="chip" data-filter="Kos">Kos / Kost</button>
         <button class="chip" data-filter="Komersial">Komersial</button>
         <button class="chip" data-filter="Tanah">Tanah</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Property Listings -->
+  <section class="listings-section">
+    <div class="container">
+      <div class="listings-header">
+        <div>
+          <h2 id="listings-title">Properti Terbaru</h2>
+          <p id="listings-count" class="text-muted">Menampilkan semua properti</p>
+        </div>
+        <select id="sort-select" class="sort-select">
+          <option value="terbaru">Urutkan: Terbaru</option>
+          <option value="harga-terendah">Harga: Terendah ke Tertinggi</option>
+          <option value="harga-tersertinggi">Harga: Tertinggi ke Terendah</option>
+        </select>
+      </div>
+      <div class="listings-grid" id="listings-grid"></div>
     </div>
   </section>
 
@@ -151,27 +177,7 @@
         <h2>Lokasi Properti di Peta</h2>
         <p>Klik marker untuk melihat detail properti</p>
       </div>
-      <div id="map" style="height: 400px; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid #e5e7eb;"></div>
-    </div>
-  </section>
-
-  <!-- Listings -->
-  <section class="listings-section">
-    <div class="container">
-      <div class="listings-header">
-        <div>
-          <h2 id="listings-title">Properti Terbaru</h2>
-          <p id="listings-count" class="text-muted">Menampilkan semua properti</p>
-        </div>
-        <div class="listings-controls">
-          <select id="sort-select" class="sort-select">
-            <option value="terbaru">Terbaru</option>
-            <option value="harga-terendah">Terendah → Tertinggi</option>
-            <option value="harga-tertinggi">Tertinggi → Terendah</option>
-          </select>
-        </div>
-      </div>
-      <div class="listings-grid" id="listings-grid"></div>
+      <div id="map" style="height: 420px; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid #e5e7eb;"></div>
     </div>
   </section>
 
@@ -179,10 +185,10 @@
   <section class="cta-section">
     <div class="container cta-content">
       <div class="cta-text">
-        <h2>Siap Menjual Propertimu?</h2>
+        <h2>Siap menjual propertimu?</h2>
         <p>Daftarkan propertimu gratis dan ratusan pembeli akan melihatnya hari ini.</p>
       </div>
-      <a href="#" class="btn-primary btn-large">Daftarkan Sekarang</a>
+      <a href="#" class="btn-primary btn-large">Daftarkan Properti Sekarang</a>
     </div>
   </section>
 
@@ -194,16 +200,16 @@
           <img src="image/gen_ai_image_4740f119-3d15-499e-bcfc-e325cfc2bb01.jpeg" alt="SinergiLand" class="logo-img">
           <span>sinergiland.com</span>
         </div>
-        <p>Platform properti terpercaya di Indonesia. Jual, beli, dan sewa properti dengan mudah dan aman. Hubungi kami: <a href="https://wa.me/6285210345689" target="_blank">085210345689</a></p>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/share/1JYqaiJghQ/" target="_blank" class="social-icon" title="Facebook">
+        <p>Platform properti terpercaya di Indonesia. Jual, beli, dan sewa properti dengan mudah dan aman. Kontak utama: <a href="https://wa.me/6285210345689" target="_blank" style="color:#10B981;font-weight:600;">085210345689</a></p>
+        <div class="footer-social" style="margin-top: 16px;">
+          <a href="https://www.facebook.com/share/1JYqaiJghQ/" target="_blank" class="social-icon facebook" title="Facebook">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.09 3.035 9.41 7.31 10.988v-7.038H8.744v-2.911h2.928v-2.03c0-2.476 1.396-3.965 3.656-3.965 1.047 0 2.127 0.086 2.127 0.086v3.24H14l-1.133 2.911h-2.868v7.038h4.246c-1.794-1.578-3-4.146-3-7.618z"/></svg>
           </a>
-          <a href="https://www.tiktok.com/@sinergi_land" target="_blank" class="social-icon" title="TikTok">
+          <a href="https://www.tiktok.com/@sinergi_land" target="_blank" class="social-icon tiktok" title="TikTok">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M18.48 6.24C18.03 3.52 15 1.92 12.29 2.34c-2.67 0.41-4.24 2.27-4.66 4.99-0.2 1.35-0.08 2.7 0.39 3.97-0.36 0.29-0.75 0.54-1.17 0.72-1.76 0.78-3.52 1.56-5.28 2.34-1.39 0.63-1.96 1.67-2.36 3.09s-0.97 2.62-0.33 4.01c0.38 0.82 1.31 1.48 2.38 1.79 1.55 0.46 3.26 0.57 5.03 0.16 1.64-0.39 3.11-1.14 4.38-2.22 0.94 0.29 1.92 0.47 2.93 0.47 1.29 0 2.61-0.24 3.95-0.72 2.5-0.91 4.65-2.46 6.19-4.76 0.91-1.36 1.54-2.98 1.84-4.72 0.42-2.42-0.14-4.88-1.54-6.83z"/></svg>
           </a>
-          <a href="https://www.instagram.com/sinergi_land/" target="_blank" class="social-icon" title="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f09433"/><stop offset="25%" style="stop-color:#e6683c"/><stop offset="50%" style="stop-color:#dc2743"/><stop offset="75%" style="stop-color:#cc2366"/><stop offset="100%" style="stop-color:#bc1888"/></linearGradient></defs><path d="M12 2.16c-5.3 0-9.6 4.3-9.6 9.6 0 5.3 4.3 9.6 9.6 9.6s9.6-4.3 9.6-9.6c0-5.3-4.3-9.6-9.6-9.6zm0 15.9c-3.5 0-6.3-2.8-6.3-6.3S8.5 5.4 12 5.4s6.3 2.8 6.3 6.3-2.8 6.3-6.3 6.3zm0-10.2c-2.1 0-3.9 1.7-3.9 3.9s1.7 3.9 3.9 3.9 3.9-1.7 3.9-3.9-1.8-3.9-3.9-3.9zm6.4-3.5c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z" fill="url(#ig)"/></svg>
+          <a href="https://www.instagram.com/sinergi_land/" target="_blank" class="social-icon instagram" title="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f09433"/><stop offset="25%" style="stop-color:#e6683c"/><stop offset="50%" style="stop-color:#dc2743"/><stop offset="75%" style="stop-color:#cc2366"/><stop offset="100%" style="stop-color:#bc1888"/></linearGradient></defs><path d="M12 2.16c-5.3 0-9.6 4.3-9.6 9.6 0 5.3 4.3 9.6 9.6 9.6s9.6-4.3 9.6-9.6c0-5.3-4.3-9.6-9.6-9.6zm0 15.9c-3.5 0-6.3-2.8-6.3-6.3S8.5 5.4 12 5.4s6.3 2.8 6.3 6.3-2.8 6.3-6.3 6.3zm0-10.2c-2.1 0-3.9 1.7-3.9 3.9s1.7 3.9 3.9 3.9 3.9-1.7 3.9-3.9-1.8-3.9-3.9-3.9zm6.4-3.5c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z" fill="url(#ig)"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.16c5.3 0 9.6 4.3 9.6 9.6 0 5.3-4.3 9.6-9.6 9.6S2.4 17.06 2.4 11.76C2.4 6.46 6.7 2.16 12 2.16zm0 15.9c-3.5 0-6.3-2.8-6.3-6.3S8.5 5.4 12 5.4s6.3 2.8 6.3 6.3-2.8 6.3-6.3 6.3zm0-10.2c-2.1 0-3.9 1.7-3.9 3.9s1.7 3.9 3.9 3.9 3.9-1.7 3.9-3.9-1.8-3.9-3.9-3.9zm6.4-3.5c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z" fill="url(#ig)"/></svg>
           </a>
         </div>
       </div>
@@ -211,7 +217,7 @@
         <div class="footer-col">
           <h4>Untuk Pembeli</h4>
           <a href="#">Cari Properti</a>
-          <a href="#">KPR</a>
+          <a href="#">Kredit Perumahan</a>
           <a href="#">Tips Beli Rumah</a>
         </div>
         <div class="footer-col">
@@ -233,23 +239,59 @@
     </div>
   </footer>
 
-  <!-- Modal & Lainnya Tetap Sama Seperti Sebelumnya -->
+  <!-- Property Detail Modal -->
   <div class="modal-overlay" id="detail-modal">
     <div class="modal-container">
-      <button class="modal-close" id="detail-modal-close" aria-label="Tutup">&times;</button>
+      <button class="modal-close" id="detail-modal-close">&times;</button>
       <div class="modal-body" id="detail-modal-body"></div>
     </div>
   </div>
 
+  <!-- Floating WhatsApp Button -->
   <div class="floating-wa">
     <a href="https://wa.me/6285210345689" target="_blank" class="floating-wa-btn">
-      <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M20.055 3.606C16.57 3.606 12.88 7.164 12.88 7.164l-7.27 7.27c-2.69 2.69-2.69 7.05 0 9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27-7.27c2.69-2.69 2.69-7.05 0-9.74l-4.72-4.72c-2.68-2.68-7.06-2.68-9.74 0z"/></svg>
-      Hubungi WA
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#ffffff"><path d="M20.055 3.606C16.57 3.606 12.88 7.164 12.88 7.164l-7.27 7.27c-2.69 2.69-2.69 7.05 0 9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27-7.27c2.69-2.69 2.69-7.05 0-9.74l-4.72-4.72c-2.68-2.68-7.06-2.68-9.74 0zM22.57 19.59l-7.27-7.27c-2.69-2.69-2.69-7.05 0-9.74l4.72 4.72c2.68 2.68 7.05 2.68 9.74 0l7.27 7.27c2.69-2.69 2.69-7.05 0 9.74l-4.72-4.72c-2.68-2.68-7.05 2.68-9.74 0z"/></svg>
+      Hubungi WA: 085210345689
     </a>
   </div>
 
+  <!-- Share Menu -->
+  <div class="share-menu" id="share-menu">
+    <div class="share-panel">
+      <div class="share-header">
+        <h3>Bagikan Properti</h3>
+        <button class="share-close" id="share-close">&times;</button>
+      </div>
+      <div class="share-body">
+        <div class="share-options">
+          <a href="#" id="share-wa" class="share-option">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="#" id="share-fb" class="share-option">
+            <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="#" id="share-ig" class="share-option">
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="ig2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f09433"/><stop offset="25%" style="stop-color:#e6683c"/><stop offset="50%" style="stop-color:#dc2743"/><stop offset="75%" style="stop-color:#cc2366"/><stop offset="100%" style="stop-color:#bc1888"/></linearGradient></defs><path d="M12 2.16c-5.3 0-9.6 4.3-9.6 9.6 0 5.3 4.3 9.6 9.6 9.6s9.6-4.3 9.6-9.6c0-5.3-4.3-9.6-9.6-9.6zm0 15.9c-3.5 0-6.3-2.8-6.3-6.3S8.5 5.4 12 5.4s6.3 2.8 6.3 6.3-2.8 6.3-6.3 6.3zm0-10.2c-2.1 0-3.9 1.7-3.9 3.9s1.7 3.9 3.9 3.9 3.9-1.7 3.9-3.9-1.8-3.9-3.9-3.9zm6.4-3.5c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z" fill="url(#ig2)"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.16c5.3 0 9.6 4.3 9.6 9.6 0 5.3-4.3 9.6-9.6 9.6S2.4 17.06 2.4 11.76C2.4 6.46 6.7 2.16 12 2.16zm0 15.9c-3.5 0-6.3-2.8-6.3-6.3S8.5 5.4 12 5.4s6.3 2.8 6.3 6.3-2.8 6.3-6.3 6.3zm0-10.2c-2.1 0-3.9 1.7-3.9 3.9s1.7 3.9 3.9 3.9 3.9-1.7 3.9-3.9-1.8-3.9-3.9-3.9zm6.4-3.5c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z" fill="url(#ig2)"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="#" id="share-x" class="share-option">
+            <svg viewBox="0 0 24 24" fill="#000000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X (Twitter)</span>
+          </a>
+          <a href="#" id="share-copy" class="share-option share-copy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Salin Tautan</span>
+          </a>
+        </div>
+        <p class="share-note">Bagikan properti ini ke media sosial atau salin tautannya untuk dibagikan ke siapa saja.</p>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Mobile Menu Toggle
+    // Mobile menu toggle
     const navToggle = document.getElementById('nav-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileMenuClose = document.getElementById('mobile-menu-close');
@@ -259,14 +301,20 @@
       document.body.style.overflow = 'hidden';
     });
 
-    const closeMenu = () => {
+    mobileMenuClose.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
       document.body.style.overflow = '';
-    };
+    });
 
-    mobileMenuClose.addEventListener('click', closeMenu);
-    mobileMenu.addEventListener('click', (e) => e.target === mobileMenu && closeMenu());
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
   </script>
 </body>
-            </html>
-  
+</html>
+```
+
+---
